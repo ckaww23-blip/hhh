@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BuildMyRig — Build your own PC from scratch</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚡ BuildMyRig</div>
+  <nav>
+    <a href="#builder">Builder</a>
+    <a href="#presets">Recommended Builds</a>
+    <a href="#trending">Trending</a>
+    <a href="#guide">Guide</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Build your own PC, <span>from scratch</span>.</h1>
+  <p>Pick every part yourself, or let our engine find the best <strong>price-to-performance</strong> combo for your budget — powered by demand data and value scoring.</p>
+  <div class="budget-picker">
+    <label for="budget">Your budget (USD)</label>
+    <div class="budget-row">
+      <input type="range" id="budget" min="400" max="4000" step="50" value="1000" />
+      <output id="budgetValue">$1000</output>
+      <button id="autoBuild" class="btn primary">🤖 Auto-build best value</button>
+    </div>
+    <div class="quick-tiers">
+      <button data-tier="600">$600 Entry</button>
+      <button data-tier="900">$900 1080p Gaming</button>
+      <button data-tier="1400">$1400 1440p Gaming</button>
+      <button data-tier="2200">$2200 4K / Creator</button>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <section id="builder" class="panel">
+    <h2>🧩 Your Build</h2>
+    <div id="buildList" class="build-list"></div>
+    <div class="totals">
+      <div class="total-row"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+      <div class="total-row"><span>Estimated performance</span><strong id="perfScore">0</strong></div>
+      <div class="total-row"><span>Value index (perf per $100)</span><strong id="valueScore">0</strong></div>
+      <div class="total-row grand"><span>Total</span><strong id="grandTotal">$0</strong></div>
+      <div class="compat" id="compatReport"></div>
+      <div class="actions">
+        <button id="clearBuild" class="btn ghost">Clear all</button>
+        <button id="shareBuild" class="btn primary">📋 Copy build summary</button>
+      </div>
+      <p id="shareMsg" class="share-msg" hidden>Build summary copied to clipboard!</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="catalog-head">
+      <h2>🛒 Parts Catalog</h2>
+      <div class="filters">
+        <select id="sortParts">
+          <option value="demand">Sort: Most demanded</option>
+          <option value="value">Sort: Best value</option>
+          <option value="priceAsc">Sort: Price ↑</option>
+          <option value="priceDesc">Sort: Price ↓</option>
+        </select>
+        <input type="text" id="searchParts" placeholder="Search parts…" />
+      </div>
+    </div>
+    <div id="catalog" class="catalog"></div>
+  </section>
+</main>
+
+<section id="presets" class="panel full">
+  <h2>⭐ Recommended Builds (price vs. value)</h2>
+  <p class="muted">Each preset is tuned for its use case. Value index = performance ÷ price, so higher means more power per dollar.</p>
+  <div id="presetList" class="presets"></div>
+</section>
+
+<section id="trending" class="panel full">
+  <h2>🔥 Most demanded parts right now</h2>
+  <div id="trendingList" class="trending"></div>
+</section>
+
+<section id="guide" class="panel full">
+  <h2>📚 New to building? 60-second guide</h2>
+  <ol class="guide">
+    <li><strong>CPU first</strong> — it dictates the motherboard socket. Balanced CPUs give the best value; top-tier CPUs only pay off with a high-end GPU.</li>
+    <li><strong>Match the GPU to your goal</strong> — 1080p gaming: entry GPUs. 1440p: mid-range (best value sweet spot). 4K/creation: high-end only.</li>
+    <li><strong>RAM &amp; storage</strong> — 16 GB is the floor for gaming, 32 GB for creation. An NVMe SSD is non-negotiable.</li>
+    <li><strong>PSU with headroom</strong> — take total wattage + 30%. Never cheap out here; it protects everything else.</li>
+    <li><strong>Check the compat panel</strong> — the builder flags socket, RAM-type, cooling and PSU issues automatically before you buy.</li>
+  </ol>
+</section>
+
+<footer>BuildMyRig — demo catalog with indicative prices. Prices and demand ratings are illustrative sample data.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
