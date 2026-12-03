@@ -1,99 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BuildMyRig — Build your own PC from scratch</title>
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildMyRig — PC Builder</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="logo">⚡ BuildMyRig</div>
-  <nav>
-    <a href="#builder">Builder</a>
-    <a href="#presets">Recommended Builds</a>
-    <a href="#trending">Trending</a>
-    <a href="#guide">Guide</a>
-  </nav>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#">BuildMyRig</a>
+    <nav class="site-nav">
+      <a href="#builder" class="active">System Build</a>
+      <a href="#presets">Guided Builds</a>
+      <a href="#trending">Popular Parts</a>
+      <a href="#guide">Help</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>Build your own PC, <span>from scratch</span>.</h1>
-  <p>Pick every part yourself, or let our engine find the best <strong>price-to-performance</strong> combo for your budget — powered by demand data and value scoring.</p>
-  <div class="budget-picker">
-    <label for="budget">Your budget (USD)</label>
-    <div class="budget-row">
-      <input type="range" id="budget" min="400" max="4000" step="50" value="1000" />
-      <output id="budgetValue">$1000</output>
-      <button id="autoBuild" class="btn primary">🤖 Auto-build best value</button>
+<div class="wrap page">
+
+  <div class="build-toolbar" id="builder">
+    <div class="budget-ctl">
+      <label for="budget">Target budget</label>
+      <input type="range" id="budget" min="400" max="4000" step="50" value="1000">
+      <output id="budgetValue">$1,000</output>
+      <button id="autoBuild" class="btn btn-dark">Auto-complete build</button>
     </div>
-    <div class="quick-tiers">
-      <button data-tier="600">$600 Entry</button>
-      <button data-tier="900">$900 1080p Gaming</button>
-      <button data-tier="1400">$1400 1440p Gaming</button>
-      <button data-tier="2200">$2200 4K / Creator</button>
+    <div class="tier-links">
+      <span>Budget presets:</span>
+      <button data-tier="600">$600</button>
+      <button data-tier="900">$900</button>
+      <button data-tier="1400">$1,400</button>
+      <button data-tier="2200">$2,200</button>
+      <button data-tier="3000">$3,000</button>
     </div>
   </div>
-</section>
 
-<main class="layout">
-  <section id="builder" class="panel">
-    <h2>🧩 Your Build</h2>
-    <div id="buildList" class="build-list"></div>
-    <div class="totals">
-      <div class="total-row"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
-      <div class="total-row"><span>Estimated performance</span><strong id="perfScore">0</strong></div>
-      <div class="total-row"><span>Value index (perf per $100)</span><strong id="valueScore">0</strong></div>
-      <div class="total-row grand"><span>Total</span><strong id="grandTotal">$0</strong></div>
-      <div class="compat" id="compatReport"></div>
-      <div class="actions">
-        <button id="clearBuild" class="btn ghost">Clear all</button>
-        <button id="shareBuild" class="btn primary">📋 Copy build summary</button>
+  <div class="layout">
+
+    <section class="build-panel">
+      <table class="build-table">
+        <thead>
+          <tr><th>Component</th><th>Selection</th><th class="num">Price</th><th class="num">Demand</th><th></th></tr>
+        </thead>
+        <tbody id="buildList"></tbody>
+        <tfoot>
+          <tr class="row-subtotal"><td colspan="2">Subtotal</td><td class="num" id="subtotal">—</td><td colspan="2"></td></tr>
+          <tr class="row-perf"><td colspan="2">Estimated performance index</td><td class="num" id="perfScore">—</td><td colspan="2"></td></tr>
+          <tr class="row-value"><td colspan="2">Value index <span class="hint">(perf / price)</span></td><td class="num" id="valueScore">—</td><td colspan="2"></td></tr>
+          <tr class="row-total"><td colspan="2">Total</td><td class="num" id="grandTotal">—</td><td colspan="2"></td></tr>
+        </tfoot>
+      </table>
+
+      <div class="build-meta">
+        <div id="compatReport" class="compat"></div>
+        <div class="build-actions">
+          <button id="clearBuild" class="btn btn-ghost">Clear build</button>
+          <button id="shareBuild" class="btn btn-dark">Share build link</button>
+          <span id="shareMsg" class="share-msg" hidden>Link copied</span>
+        </div>
       </div>
-      <p id="shareMsg" class="share-msg" hidden>Build summary copied to clipboard!</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="panel">
-    <div class="catalog-head">
-      <h2>🛒 Parts Catalog</h2>
-      <div class="filters">
-        <select id="sortParts">
-          <option value="demand">Sort: Most demanded</option>
-          <option value="value">Sort: Best value</option>
-          <option value="priceAsc">Sort: Price ↑</option>
-          <option value="priceDesc">Sort: Price ↓</option>
+    <section class="catalog-panel">
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="catalog-controls">
+        <input type="text" id="searchParts" placeholder="Search by name…">
+        <select id="filterBrand">
+          <option value="">All brands</option>
         </select>
-        <input type="text" id="searchParts" placeholder="Search parts…" />
+        <select id="sortParts">
+          <option value="demand">Most demanded</option>
+          <option value="value">Best value</option>
+          <option value="priceAsc">Price: low to high</option>
+          <option value="priceDesc">Price: high to low</option>
+          <option value="perf">Performance</option>
+        </select>
       </div>
-    </div>
-    <div id="catalog" class="catalog"></div>
+      <div class="table-scroll">
+        <table class="parts-table">
+          <thead>
+            <tr><th></th><th>Part</th><th class="num">Price</th><th class="num">Demand</th><th class="num">Value</th><th></th></tr>
+          </thead>
+          <tbody id="catalog"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section id="presets" class="panel">
+    <h2>Guided builds</h2>
+    <p class="muted">Pre-vetted combinations. The value index is estimated performance divided by price — higher means more capability per dollar.</p>
+    <div id="presetList" class="preset-grid"></div>
   </section>
-</main>
 
-<section id="presets" class="panel full">
-  <h2>⭐ Recommended Builds (price vs. value)</h2>
-  <p class="muted">Each preset is tuned for its use case. Value index = performance ÷ price, so higher means more power per dollar.</p>
-  <div id="presetList" class="presets"></div>
-</section>
+  <section id="trending" class="panel">
+    <h2>Most demanded parts this week</h2>
+    <div class="table-scroll">
+      <table class="parts-table">
+        <thead><tr><th class="rank-col">#</th><th>Part</th><th class="num">Price</th><th class="num">Demand</th><th></th></tr></thead>
+        <tbody id="trendingList"></tbody>
+      </table>
+    </div>
+  </section>
 
-<section id="trending" class="panel full">
-  <h2>🔥 Most demanded parts right now</h2>
-  <div id="trendingList" class="trending"></div>
-</section>
+  <section id="guide" class="panel">
+    <h2>First time building?</h2>
+    <ol class="guide">
+      <li><strong>Start with the CPU.</strong> It determines the motherboard socket, so everything else follows from it.</li>
+      <li><strong>Match the GPU to your resolution.</strong> Entry cards are fine for 1080p; the mid-range is the price/performance sweet spot for 1440p; 4K needs a high-end card.</li>
+      <li><strong>16&nbsp;GB RAM minimum</strong> for gaming, 32&nbsp;GB if you do video or heavy multitasking. Get an NVMe SSD — mechanical drives are the biggest bottleneck left.</li>
+      <li><strong>Size the PSU last.</strong> Add 30% headroom over your estimated draw. A weak PSU is the one part that can take others down with it.</li>
+      <li><strong>Watch the compatibility column</strong> while you build — socket, memory type, cooling, and wattage problems get flagged before you spend anything.</li>
+    </ol>
+  </section>
 
-<section id="guide" class="panel full">
-  <h2>📚 New to building? 60-second guide</h2>
-  <ol class="guide">
-    <li><strong>CPU first</strong> — it dictates the motherboard socket. Balanced CPUs give the best value; top-tier CPUs only pay off with a high-end GPU.</li>
-    <li><strong>Match the GPU to your goal</strong> — 1080p gaming: entry GPUs. 1440p: mid-range (best value sweet spot). 4K/creation: high-end only.</li>
-    <li><strong>RAM &amp; storage</strong> — 16 GB is the floor for gaming, 32 GB for creation. An NVMe SSD is non-negotiable.</li>
-    <li><strong>PSU with headroom</strong> — take total wattage + 30%. Never cheap out here; it protects everything else.</li>
-    <li><strong>Check the compat panel</strong> — the builder flags socket, RAM-type, cooling and PSU issues automatically before you buy.</li>
-  </ol>
-</section>
+</div>
 
-<footer>BuildMyRig — demo catalog with indicative prices. Prices and demand ratings are illustrative sample data.</footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>BuildMyRig is a demo catalog. Prices are indicative and may not reflect live listings — use the price links to check current offers at retailers.</p>
+  </div>
+</footer>
 
 <script src="app.js"></script>
 </body>
